@@ -22,6 +22,13 @@ modifie l'état, ni les cibles Makefile qui l'enveloppent :
 - Autorisé sans demander : lecture seule — `docker ps`, `docker logs`, `docker inspect`,
   `docker compose ps/config`, `make logs`, etc.
 
+# Navigateur
+
+N'utilise jamais les outils "Claude in Chrome" (`mcp__claude-in-chrome__*`,
+automatisation de navigateur). Si un test manuel dans le navigateur est
+nécessaire, demande-moi de le faire moi-même plutôt que d'ouvrir/piloter
+Chrome.
+
 # Git — attribution
 
 Les commits sont à mon nom seul. **N'ajoute jamais de ligne d'attribution à
@@ -30,3 +37,14 @@ Claude** dans un message de commit, un corps de PR ou une description :
 - Interdit : `Co-Authored-By: Claude …`, `🤖 Generated with Claude Code`,
   « Co-authored-by » sous toutes ses formes, et tout lien de promotion.
 - Vaut aussi pour les scripts que tu écris et qui committent à ma place.
+
+# Dotfiles (chezmoi)
+
+Mes dotfiles (`~/.config`, etc.) sont gérés par chezmoi (repo source dans
+`~/.local/share/chezmoi`).
+
+- Pour éditer un fichier de config géré par chezmoi, utilise `chezmoi edit
+  <fichier>` (édite directement la source) plutôt que d'éditer le fichier
+  cible et de faire un `chezmoi add` après.
+- Une fois l'édition faite, ne commit/push jamais toi-même : dis-moi de le
+  faire (`chezmoi cd` puis `git add`/`commit`/`push`).
